@@ -10,11 +10,22 @@ const socialLinks: {
 	friendlyName: string;
 	isWebmention?: boolean;
 	link: string;
-	name: string;
+	name?: string;
+	image?: string;
 }[] = [
 	{
+		friendlyName: "LinkedIn",
+		link: "https://www.linkedin.com/in/katiemarienowak/",
+		image: "/linkedin.png",
+	},
+	{
+		friendlyName: "Substack",
+		link: "https://katiemarienowak.substack.com/",
+		image: "/substack.png",
+	},
+	{
 		friendlyName: "Github",
-		link: "https://github.com/chrismwilliams/astro-cactus",
+		link: "https://github.com/katiemarienowak",
 		name: "mdi:github",
 	},
 ];
@@ -23,20 +34,26 @@ const socialLinks: {
 <div class="flex flex-wrap items-end gap-x-2">
 	<p>Find me on</p>
 	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
-		{
-			socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
-				<li class="flex">
-					<a
-						class="hover:text-link inline-block"
-						href={link}
-						rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
-						target="_blank"
-					>
-						<Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
-						<span class="sr-only">{friendlyName}</span>
-					</a>
-				</li>
-			))
-		}
+		{socialLinks.map(({ friendlyName, isWebmention, link, name, image }) => (
+			<li class="flex">
+				<a
+					class="hover:text-accent inline-block"
+					href={link}
+					rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
+					target="_blank"
+				>
+					{image ? (
+						<span
+							aria-hidden="true"
+							class="block h-8 w-8 bg-current"
+							style={`mask: url("${image}") center / contain no-repeat; -webkit-mask: url("${image}") center / contain no-repeat;`}
+						></span>
+					) : (
+						name && <Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
+					)}
+					<span class="sr-only">{friendlyName}</span>
+				</a>
+			</li>
+		))}
 	</ul>
 </div>

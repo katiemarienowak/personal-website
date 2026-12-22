@@ -16,48 +16,51 @@
 @property --color-global-bg {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(98.48% 0 0);
+	initial-value: #fff9e8;
 }
 @property --color-global-text {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(26.99% 0.0096 235.05);
+	initial-value: #2e2f42;
 }
 @property --color-muted {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(44.6% 0.03 256.802);
+	initial-value: #675766;
 }
 @property --color-link {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(55.44% 0.0431 185.69);
+	initial-value: #176b9c;
 }
 @property --color-accent {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(55.27% 0.195 19.06);
+	initial-value: #b00448;
 }
 @property --color-accent-2 {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(18.15% 0 0);
+	initial-value: #2e2f42;
 }
 @property --color-quote {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(55.27% 0.195 19.06);
+	initial-value: #7251a0;
 }
 
 /* you could refactor below to use light-dark(), depending on your target audience */
 @theme {
-	--color-global-bg: oklch(98.48% 0 0);
-	--color-global-text: oklch(26.99% 0.0096 235.05);
-	--color-muted: oklch(44.6% 0.03 256.802);
-	--color-link: oklch(55.44% 0.0431 185.69);
-	--color-accent: oklch(55.27% 0.195 19.06);
-	--color-accent-2: oklch(18.15% 0 0);
-	--color-quote: oklch(55.27% 0.195 19.06);
+	--font-sans: "IBM Plex Sans", sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+	--font-heading: "Bricolage Grotesque", sans-serif;
+	--color-global-bg: #fff9e8;
+	--color-global-text: #2e2f42;
+	--color-muted: #675766;
+	--color-link: #176b9c;
+	--color-accent: #b00448;
+	--color-accent-2: #2e2f42;
+	--color-quote: #7251a0;
 }
 
 @layer base {
@@ -72,13 +75,13 @@
 
 		&[data-theme="dark"] {
 			color-scheme: dark;
-			--color-global-bg: oklch(23.64% 0.0045 248);
-			--color-global-text: oklch(83.54% 0 264);
-			--color-muted: oklch(70.7% 0.022 261.325);
-			--color-link: oklch(70.44% 0.1133 349);
-			--color-accent: oklch(70.91% 0.1415 163.7);
-			--color-accent-2: oklch(94.66% 0 0);
-			--color-quote: oklch(94.8% 0.106 136.49);
+			--color-global-bg: #202330;
+			--color-global-text: #f5edf6;
+			--color-muted: #dcbff3;
+			--color-link: #8fd5f4;
+			--color-accent: #dfa7c9;
+			--color-accent-2: #fff4f7;
+			--color-quote: #e3c08e;
 		}
 
 		--color-mode-transition-duration: 300ms;
@@ -124,7 +127,7 @@
 	}
 
 	.title {
-		@apply text-accent-2 text-2xl font-semibold;
+		@apply font-heading text-accent-2 text-2xl font-semibold;
 	}
 }
 
